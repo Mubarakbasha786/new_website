@@ -7,6 +7,13 @@ import {
   ClipboardList, LayoutTemplate, Code2, TestTube2, GraduationCap
 } from "lucide-react";
 import ecosystem from "@/assets/zoho-ecosystem.png.asset.json";
+import logoCreator from "@/assets/zoho-creator.png.asset.json";
+import logoCrm from "@/assets/zoho-crm.png.asset.json";
+import logoBooks from "@/assets/zoho-books.png.asset.json";
+import logoInventory from "@/assets/zoho-inventory.png.asset.json";
+import logoFlow from "@/assets/zoho-flow.png.asset.json";
+import logoBigin from "@/assets/zoho-bigint.png.asset.json";
+import logoPeople from "@/assets/zoho-people.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,42 +32,45 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-const ZOHO_LOGO = (p: string) =>
-  `https://www.zohowebstatic.com/sites/default/files/ogimage/${p}-logo.png`;
-
 const services = [
   {
-    logo: ZOHO_LOGO("creator"),
+    logo: logoCreator.url,
     title: "Zoho Creator Development",
     desc: "Build custom applications tailored to your business processes.",
     items: ["Asset Management Systems", "Inspection Management Systems", "Procurement Solutions", "Inventory Tracking Applications", "Employee Management Systems", "Custom Portals & Dashboards"],
   },
   {
-    logo: ZOHO_LOGO("crm"),
+    logo: logoCrm.url,
     title: "Zoho CRM Implementation",
     desc: "Manage your leads, customers, and sales pipeline efficiently.",
     items: ["Lead Management", "Sales Automation", "Workflow Automation", "Blueprint Design", "CRM Customization"],
   },
   {
-    logo: ZOHO_LOGO("books"),
+    logo: logoBooks.url,
     title: "Zoho Books Automation",
     desc: "Automate your finance operations.",
     items: ["Invoice Automation", "Purchase Order Management", "Vendor Management", "Approval Workflows", "Finance Dashboard Reporting"],
   },
   {
-    logo: ZOHO_LOGO("inventory"),
+    logo: logoInventory.url,
     title: "Zoho Inventory Solutions",
     desc: "Track inventory in real-time.",
     items: ["Inventory Synchronization", "Warehouse Management", "Stock Monitoring", "Purchase Planning", "Automated Reorder Processes"],
   },
   {
-    logo: ZOHO_LOGO("analytics"),
-    title: "Zoho Analytics",
-    desc: "Turn your data into business insights.",
-    items: ["Executive Dashboards", "KPI Reporting", "Financial Analytics", "Sales Analytics", "Operational Reporting"],
+    logo: logoBigin.url,
+    title: "Bigin by Zoho CRM",
+    desc: "Pipeline-centric CRM for small businesses.",
+    items: ["Pipeline Management", "Contact Management", "Email Automation", "Workflow Rules", "Mobile-First CRM"],
   },
   {
-    logo: ZOHO_LOGO("flow"),
+    logo: logoPeople.url,
+    title: "Zoho People (HR)",
+    desc: "Streamline HR operations and employee lifecycle.",
+    items: ["Employee Onboarding", "Attendance & Leave", "Performance Management", "HR Workflows", "Self-Service Portals"],
+  },
+  {
+    logo: logoFlow.url,
     title: "Zoho Flow & Integration",
     desc: "Connect all your business systems.",
     items: ["API Integrations", "Third-Party Integrations", "WhatsApp Integrations", "Payment Gateway Integrations", "Automated Business Processes"],
