@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
-  Boxes, Users, BookOpen, Warehouse, BarChart3, Workflow,
-  CheckCircle2, ArrowRight, Mail, Phone, Linkedin, Globe,
-  Truck, Building2, Factory, Wrench, Briefcase, Sparkles
+  Boxes, CheckCircle2, ArrowRight, Mail, Phone, Linkedin, Globe,
+  Truck, Building2, Factory, Wrench, Briefcase, Sparkles,
+  ClipboardList, LayoutTemplate, Code2, TestTube2, GraduationCap
 } from "lucide-react";
 import ecosystem from "@/assets/zoho-ecosystem.png.asset.json";
 
