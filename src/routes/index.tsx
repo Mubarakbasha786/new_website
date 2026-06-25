@@ -220,12 +220,17 @@ function Landing() {
           </div>
           <div className="relative grid md:grid-cols-5 gap-6">
             {process.map((step, i) => (
-              <div key={step} className="relative">
+              <div key={step.label} className="relative">
                 <div className="rounded-2xl border border-border bg-card p-6 h-full shadow-card-soft">
-                  <div className="size-10 rounded-full bg-gradient-to-br from-primary to-primary-glow text-primary-foreground grid place-items-center font-display font-bold mb-4">
-                    {i + 1}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="size-10 rounded-full bg-gradient-to-br from-primary to-primary-glow text-primary-foreground grid place-items-center font-display font-bold">
+                      {i + 1}
+                    </div>
+                    <div className="size-10 rounded-lg bg-primary/10 text-primary grid place-items-center">
+                      <step.icon className="size-5" />
+                    </div>
                   </div>
-                  <h3 className="font-semibold">{step}</h3>
+                  <h3 className="font-semibold">{step.label}</h3>
                 </div>
               </div>
             ))}
