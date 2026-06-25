@@ -25,39 +25,42 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
+const ZOHO_LOGO = (p: string) =>
+  `https://www.zohowebstatic.com/sites/default/files/ogimage/${p}-logo.png`;
+
 const services = [
   {
-    icon: Boxes,
+    logo: ZOHO_LOGO("creator"),
     title: "Zoho Creator Development",
     desc: "Build custom applications tailored to your business processes.",
     items: ["Asset Management Systems", "Inspection Management Systems", "Procurement Solutions", "Inventory Tracking Applications", "Employee Management Systems", "Custom Portals & Dashboards"],
   },
   {
-    icon: Users,
+    logo: ZOHO_LOGO("crm"),
     title: "Zoho CRM Implementation",
     desc: "Manage your leads, customers, and sales pipeline efficiently.",
     items: ["Lead Management", "Sales Automation", "Workflow Automation", "Blueprint Design", "CRM Customization"],
   },
   {
-    icon: BookOpen,
+    logo: ZOHO_LOGO("books"),
     title: "Zoho Books Automation",
     desc: "Automate your finance operations.",
     items: ["Invoice Automation", "Purchase Order Management", "Vendor Management", "Approval Workflows", "Finance Dashboard Reporting"],
   },
   {
-    icon: Warehouse,
+    logo: ZOHO_LOGO("inventory"),
     title: "Zoho Inventory Solutions",
     desc: "Track inventory in real-time.",
     items: ["Inventory Synchronization", "Warehouse Management", "Stock Monitoring", "Purchase Planning", "Automated Reorder Processes"],
   },
   {
-    icon: BarChart3,
+    logo: ZOHO_LOGO("analytics"),
     title: "Zoho Analytics",
     desc: "Turn your data into business insights.",
     items: ["Executive Dashboards", "KPI Reporting", "Financial Analytics", "Sales Analytics", "Operational Reporting"],
   },
   {
-    icon: Workflow,
+    logo: ZOHO_LOGO("flow"),
     title: "Zoho Flow & Integration",
     desc: "Connect all your business systems.",
     items: ["API Integrations", "Third-Party Integrations", "WhatsApp Integrations", "Payment Gateway Integrations", "Automated Business Processes"],
