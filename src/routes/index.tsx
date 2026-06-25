@@ -75,11 +75,11 @@ const why = [
 ];
 
 const process = [
-  "Business Requirement Analysis",
-  "Solution Architecture",
-  "Development & Integration",
-  "Testing & Deployment",
-  "Training & Support",
+  { label: "Business Requirement Analysis", icon: ClipboardList },
+  { label: "Solution Architecture", icon: LayoutTemplate },
+  { label: "Development & Integration", icon: Code2 },
+  { label: "Testing & Deployment", icon: TestTube2 },
+  { label: "Training & Support", icon: GraduationCap },
 ];
 
 const industries = [
