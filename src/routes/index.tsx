@@ -170,8 +170,8 @@ function Landing() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s) => (
               <Card key={s.title} className="p-7 border-border shadow-card-soft hover:shadow-elegant hover:-translate-y-1 transition-all duration-300 bg-card">
-                <div className="size-12 rounded-xl bg-gradient-to-br from-primary to-primary-glow grid place-items-center text-primary-foreground mb-5">
-                  <s.icon className="size-6" />
+                <div className="size-14 rounded-xl bg-card border border-border grid place-items-center mb-5 p-2">
+                  <img src={s.logo} alt={`${s.title} logo`} className="max-h-full max-w-full object-contain" loading="lazy" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{s.title}</h3>
                 <p className="text-sm text-muted-foreground mb-5">{s.desc}</p>
