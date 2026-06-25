@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
-  Boxes, Users, BookOpen, Warehouse, BarChart3, Workflow,
-  CheckCircle2, ArrowRight, Mail, Phone, Linkedin, Globe,
-  Truck, Building2, Factory, Wrench, Briefcase, Sparkles
+  Boxes, CheckCircle2, ArrowRight, Mail, Phone, Linkedin, Globe,
+  Truck, Building2, Factory, Wrench, Briefcase, Sparkles,
+  ClipboardList, LayoutTemplate, Code2, TestTube2, GraduationCap
 } from "lucide-react";
 import ecosystem from "@/assets/zoho-ecosystem.png.asset.json";
 
@@ -25,39 +25,42 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
+const ZOHO_LOGO = (p: string) =>
+  `https://www.zohowebstatic.com/sites/default/files/ogimage/${p}-logo.png`;
+
 const services = [
   {
-    icon: Boxes,
+    logo: ZOHO_LOGO("creator"),
     title: "Zoho Creator Development",
     desc: "Build custom applications tailored to your business processes.",
     items: ["Asset Management Systems", "Inspection Management Systems", "Procurement Solutions", "Inventory Tracking Applications", "Employee Management Systems", "Custom Portals & Dashboards"],
   },
   {
-    icon: Users,
+    logo: ZOHO_LOGO("crm"),
     title: "Zoho CRM Implementation",
     desc: "Manage your leads, customers, and sales pipeline efficiently.",
     items: ["Lead Management", "Sales Automation", "Workflow Automation", "Blueprint Design", "CRM Customization"],
   },
   {
-    icon: BookOpen,
+    logo: ZOHO_LOGO("books"),
     title: "Zoho Books Automation",
     desc: "Automate your finance operations.",
     items: ["Invoice Automation", "Purchase Order Management", "Vendor Management", "Approval Workflows", "Finance Dashboard Reporting"],
   },
   {
-    icon: Warehouse,
+    logo: ZOHO_LOGO("inventory"),
     title: "Zoho Inventory Solutions",
     desc: "Track inventory in real-time.",
     items: ["Inventory Synchronization", "Warehouse Management", "Stock Monitoring", "Purchase Planning", "Automated Reorder Processes"],
   },
   {
-    icon: BarChart3,
+    logo: ZOHO_LOGO("analytics"),
     title: "Zoho Analytics",
     desc: "Turn your data into business insights.",
     items: ["Executive Dashboards", "KPI Reporting", "Financial Analytics", "Sales Analytics", "Operational Reporting"],
   },
   {
-    icon: Workflow,
+    logo: ZOHO_LOGO("flow"),
     title: "Zoho Flow & Integration",
     desc: "Connect all your business systems.",
     items: ["API Integrations", "Third-Party Integrations", "WhatsApp Integrations", "Payment Gateway Integrations", "Automated Business Processes"],
@@ -72,11 +75,11 @@ const why = [
 ];
 
 const process = [
-  "Business Requirement Analysis",
-  "Solution Architecture",
-  "Development & Integration",
-  "Testing & Deployment",
-  "Training & Support",
+  { label: "Business Requirement Analysis", icon: ClipboardList },
+  { label: "Solution Architecture", icon: LayoutTemplate },
+  { label: "Development & Integration", icon: Code2 },
+  { label: "Testing & Deployment", icon: TestTube2 },
+  { label: "Training & Support", icon: GraduationCap },
 ];
 
 const industries = [
@@ -167,8 +170,8 @@ function Landing() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s) => (
               <Card key={s.title} className="p-7 border-border shadow-card-soft hover:shadow-elegant hover:-translate-y-1 transition-all duration-300 bg-card">
-                <div className="size-12 rounded-xl bg-gradient-to-br from-primary to-primary-glow grid place-items-center text-primary-foreground mb-5">
-                  <s.icon className="size-6" />
+                <div className="size-14 rounded-xl bg-card border border-border grid place-items-center mb-5 p-2">
+                  <img src={s.logo} alt={`${s.title} logo`} className="max-h-full max-w-full object-contain" loading="lazy" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{s.title}</h3>
                 <p className="text-sm text-muted-foreground mb-5">{s.desc}</p>
@@ -217,12 +220,17 @@ function Landing() {
           </div>
           <div className="relative grid md:grid-cols-5 gap-6">
             {process.map((step, i) => (
-              <div key={step} className="relative">
+              <div key={step.label} className="relative">
                 <div className="rounded-2xl border border-border bg-card p-6 h-full shadow-card-soft">
-                  <div className="size-10 rounded-full bg-gradient-to-br from-primary to-primary-glow text-primary-foreground grid place-items-center font-display font-bold mb-4">
-                    {i + 1}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="size-10 rounded-full bg-gradient-to-br from-primary to-primary-glow text-primary-foreground grid place-items-center font-display font-bold">
+                      {i + 1}
+                    </div>
+                    <div className="size-10 rounded-lg bg-primary/10 text-primary grid place-items-center">
+                      <step.icon className="size-5" />
+                    </div>
                   </div>
-                  <h3 className="font-semibold">{step}</h3>
+                  <h3 className="font-semibold">{step.label}</h3>
                 </div>
               </div>
             ))}
